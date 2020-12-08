@@ -144,7 +144,7 @@ GrowingAutotracker.get().cleanLoginUserId();
 ```
 
 ### 4. 设置用户的地理位置 `setLocation`
-设置用户当前的地理位置
+设置用户当前的地理位置，基于WGS-84坐标
 #### 参数说明
 | 参数     | 参数类型 | 说明 |
 | :-------  | :------   | :---|
@@ -228,7 +228,7 @@ GrowingAutotracker.get().setPageAlias(mActivity, "home");
 #### 参数说明
 | 参数     | 参数类型 | 说明 |
 | :-------  | :------   | :---|
-| `page` | `Activity / Fragment` | 需要设置别名的页面对象，建议在`onCreate`生命周期中调用 |
+| `page` | `Activity / Fragment` | 需要忽略的页面对象，建议在`onCreate`生命周期中调用 |
 | `policy` | `IgnorePolicy` | 1. `IGNORE_SELF` 只忽略自己<br> 2. `IGNORE_CHILD` 只忽略该页面的子页面<br> 3. `IGNORE_ALL` 忽略所有，包括自己和该页面的子页面 |
 #### 示例
 ```java
