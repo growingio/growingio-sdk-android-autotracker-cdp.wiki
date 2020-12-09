@@ -109,6 +109,7 @@ public class MyApplication extends Application {
 | `setDataUploadInterval`      | `int`     | 否      | `15`     | 数据发送的间隔，单位秒 |
 | `setSessionInterval`         | `int`     | 否      | `30`     | 每次访问会话的最大时长，单位秒 |
 | `setDataCollectionEnabled`   | `boolean` | 否      | `true`   | 是否采集数据 |
+| `setOaidEnabled`             | `boolean` | 否      | `false`  | 是否采集Android OAID，如果设置为采集的话，受OAID获取时间的限制，事件采集可能会延迟 |
 | `setUploadExceptionEnabled`  | `boolean` | 否      | `true`   | 收集SDK内部异常上报服务端 |
 | `setImpressionScale`         | `float`   | 否      | `0`      | 元素曝光事件中的比例因子,范围 [0-1] |
 
