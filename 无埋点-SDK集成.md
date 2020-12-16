@@ -14,7 +14,7 @@ buildscript {
     dependencies {
         classpath 'com.android.tools.build:gradle:x.x.x'
         //GrowingIO 无埋点 SDK plugin
-        classpath 'com.growingio.android:autotracker-gradle-plugin:x.x.x'
+        classpath 'com.growingio.android:autotracker-gradle-plugin:3.0.0'
     }
 }
 ```
@@ -30,10 +30,13 @@ dependencies {
     ...
 
     //GrowingIO 无埋点 SDK
-    implementation 'com.growingio.android:autotracker-cdp:x.x.x'
+    implementation 'com.growingio.android:autotracker-cdp:3.0.0'
 
     //如果不是AndroidX项目，请添加下面依赖
     compileOnly 'androidx.appcompat:appcompat:1.2.0'
+
+    //如果你之前集成的是3.0.0版本之前的SDK，请还需要集成upgrade，方便最小程度的迁移
+    implementation 'com.growingio.android.sdk.upgrade:autotracker-upgrade-2to3-cdp:1.0.0'
 }
 ```
 ## 2. 添加 URL Scheme
@@ -85,6 +88,10 @@ public class MyApplication extends Application {
     @Override
     public void onCreate() {
         super.onCreate();
+        //如果你之前集成的是3.0.0版本之前的SDK，请还需要初始化upgrade，将进行本地数据的迁移。
+        GrowingIO.getInstance().upgrade(this);
+
+        //初始化无埋点SDK
         GrowingAutotracker.startWithConfiguration(this,
                 new CdpAutotrackConfiguration("exampleProjectId", "exampleUrlScheme")
                         .setDataCollectionServerHost("http://myhost.com/")
@@ -197,19 +204,11 @@ GrowingAutotracker.get().setLoginUserAttributes(map);
 ```
 
 ### 8. 获取设备ID `getDeviceId`
-异步获取设备id，又称为匿名用户id，SDK 自动生成用来定义唯一设备。
-#### 参数说明
-| 参数     | 参数类型 | 说明 |
-| :-------  | :------   | :---|
-| `callback` | `ResultCallback<String>` | 参数非空，回调线程不确定 |
+获取设备id，又称为匿名用户id，SDK 自动生成用来定义唯一设备。
+如果没有初始化SDK 或者关闭采集开关可能返回值为null，且可能有IO操作。
 #### 示例
 ```java
-GrowingAutotracker.get().getDeviceId(new ResultCallback<String>() {
-    @Override
-    public void onResult(@Nullable String result) {
-        Log.d(TAG, "device id = " + result);
-    }
-});
+GrowingTracker.get().getDeviceId();
 ```
 
 ### 9. 设置页面别名 `setPageAlias`

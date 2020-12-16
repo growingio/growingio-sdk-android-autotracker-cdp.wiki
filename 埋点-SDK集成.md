@@ -177,17 +177,9 @@ GrowingTracker.get().setLoginUserAttributes(map);
 ```
 
 ### 8. 获取设备ID `getDeviceId`
-异步获取设备id，又称为匿名用户id，SDK 自动生成用来定义唯一设备。
-#### 参数说明
-| 参数     | 参数类型 | 说明 |
-| :-------  | :------   | :---|
-| `callback` | `ResultCallback<String>` | 参数非空，回调线程不确定 |
+获取设备id，又称为匿名用户id，SDK 自动生成用来定义唯一设备。
+如果没有初始化SDK 或者关闭采集开关可能返回值为null，且可能有IO操作。
 #### 示例
 ```java
-GrowingTracker.get().getDeviceId(new ResultCallback<String>() {
-    @Override
-    public void onResult(@Nullable String result) {
-        Log.d(TAG, "device id = " + result);
-    }
-});
+GrowingTracker.get().getDeviceId();
 ```
