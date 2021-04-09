@@ -4,17 +4,20 @@
 **适配最低Android系统版本：Android 4.2**
 ***
 ## 1. 添加依赖
-在project级别的`build.gradle`文件中添加`autotracker-gradle-plugin`依赖。
+在project级别的`build.gradle`文件中添加`autotracker-gradle-plugin`依赖和maven仓库。
 ```groovy
 buildscript {
     repositories {
         jcenter()
         google()
+        mavenCentral()
+        //如果你的版本为 xxx-SNAPSHOT 版本，则需要加入该仓库。
+        maven { url "https://oss.sonatype.org/content/repositories/snapshots/" }
     }
     dependencies {
         classpath 'com.android.tools.build:gradle:x.x.x'
         //GrowingIO 无埋点 SDK plugin
-        classpath 'com.growingio.android:autotracker-gradle-plugin:3.0.0'
+        classpath 'com.growingio.android:autotracker-gradle-plugin:3.1.0-SNAPSHOT'
     }
 }
 ```
@@ -30,7 +33,7 @@ dependencies {
     ...
 
     //GrowingIO 无埋点 SDK
-    implementation 'com.growingio.android:autotracker-cdp:3.0.0'
+    implementation 'com.growingio.android:autotracker-cdp:3.1.0-SNAPSHOT'
 
     //如果不是AndroidX项目，请添加下面依赖
     compileOnly 'androidx.appcompat:appcompat:1.2.0'
