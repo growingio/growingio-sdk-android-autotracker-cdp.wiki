@@ -5,6 +5,16 @@
 ***
 
 ## 1. 添加依赖
+
+在 project 级别下的 `build.gradle` 文件中添加仓库
+```groovy
+    repositories {
+        mavenCentral()
+        //如果你的版本为 xxx-SNAPSHOT 版本，则需要加入该仓库。
+        maven { url "https://oss.sonatype.org/content/repositories/snapshots/" }
+    }
+```
+
 在 module 级别的 `build.gradle` 文件中添加`tracker`依赖。
 ```groovy
 
