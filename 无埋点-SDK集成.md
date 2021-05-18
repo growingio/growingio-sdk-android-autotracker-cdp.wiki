@@ -42,6 +42,23 @@ dependencies {
     implementation 'com.growingio.android.sdk.upgrade:autotracker-upgrade-2to3-cdp:1.0.0'
 }
 ```
+如果需要支持5.0(API21)以下版本并且使用了mutidex, 需要在app的build.gradle中添加如下配置将sdk中contentprovider添加到主dex中
+具体配置方式可以参考 [multiDexKeepFile 属性](https://developer.android.google.cn/studio/build/multidex?hl=zh_cn#multidexkeepfile-property)
+```groovy
+android {
+    buildTypes {
+        release {
+            multiDexKeepFile file('multidex-config.txt')
+            ...
+        }
+    }
+}
+```
+并在multidex-config.txt中增加如下类
+```text
+com/growingio/android/sdk/track/middleware/EventsContentProvider.class
+```
+
 ## 2. 添加 URL Scheme
 URL Scheme 是您在 GrowingIO 平台创建应用时生成的该应用的唯一标识。把 URL Scheme 添加到您的项目，以便使用圈选等功能时唤醒您的应用。  
 将应用的 URLScheme 和应用权限添加到你的 AndroidManifest.xml 中的 LAUNCHER Activity 下。  
@@ -293,7 +310,7 @@ GrowingAutotracker.get().setUniqueTag(button, "homeTabButton");
 
 ## 6.常见问题
 ### 1.`autotracker-gradle-plugin`默认依赖了`com.android.tools.build:gradle:3.3.0`, 如果不希望gradle版本升级可以使用如下代码依赖插件
-```java
+```groovy
 // 在配置插件依赖时, 通过如下方式引入
 classpath("com.growingio.android:autotracker-gradle-plugin:3.0.0") {
     transitive false
@@ -301,7 +318,7 @@ classpath("com.growingio.android:autotracker-gradle-plugin:3.0.0") {
 ```
 
 ### 2.如果出现在使用了`implementation 'com.growingio.android:autotracker-cdp:x.x.x'`依旧提示找不到依赖的问题, 可以通过如下代码暂时关闭插件环境检测
-```java
+```groovy
 // 在使用apply plugin: 'com.growingio.android.autotracker'的build.gradle中配置
 growingAutotracker {
     development true
@@ -309,7 +326,7 @@ growingAutotracker {
 ```
 
 ### 3.如果希望在debug时不使用插件相关功能, 避免影响编译期速度, 可以使用如下代码配置插件
-```java
+```groovy
 if (gradle.startParameter.taskNames.any {!it.contains("Debug")} ) {
     apply plugin: 'com.growingio.android.autotracker'
     growingAutotracker {
