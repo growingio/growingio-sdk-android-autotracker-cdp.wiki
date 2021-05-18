@@ -290,3 +290,30 @@ GrowingAutotracker.get().stopTrackViewImpression(trackedView);
 ```java
 GrowingAutotracker.get().setUniqueTag(button, "homeTabButton");
 ```
+
+## 6.常见问题
+### 1.`autotracker-gradle-plugin`默认依赖了`com.android.tools.build:gradle:3.3.0`, 如果不希望gradle版本升级可以使用如下代码依赖插件
+```java
+// 在配置插件依赖时, 通过如下方式引入
+classpath("com.growingio.android:autotracker-gradle-plugin:3.0.0") {
+    transitive false
+} 
+```
+
+### 2.如果出现在使用了`implementation 'com.growingio.android:autotracker-cdp:x.x.x'`依旧提示找不到依赖的问题, 可以通过如下代码暂时关闭插件环境检测
+```java
+// 在使用apply plugin: 'com.growingio.android.autotracker'的build.gradle中配置
+growingAutotracker {
+    development true
+}
+```
+
+### 3.如果希望在debug时不使用插件相关功能, 避免影响编译期速度, 可以使用如下代码配置插件
+```java
+if (gradle.startParameter.taskNames.any {!it.contains("Debug")} ) {
+    apply plugin: 'com.growingio.android.autotracker'
+    growingAutotracker {
+        development true
+    }
+}
+```
