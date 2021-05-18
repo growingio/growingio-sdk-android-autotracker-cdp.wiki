@@ -66,6 +66,8 @@ android {
 并在multidex-config.txt中增加如下类
 ```text
 com/growingio/android/sdk/track/middleware/EventsContentProvider.class
+com/growingio/android/sdk/track/middleware/EventsInfoTable.class
+com/growingio/android/sdk/track/middleware/EventsSQLiteOpenHelper.class
 ```
 
 ## 2. 添加 URL Scheme
