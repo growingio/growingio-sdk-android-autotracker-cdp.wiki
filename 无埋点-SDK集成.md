@@ -20,6 +20,15 @@ buildscript {
         classpath 'com.growingio.android:autotracker-gradle-plugin:3.2.0-SNAPSHOT'
     }
 }
+
+allprojects {
+    repositories {
+        jcenter()
+        mavenCentral()
+        //如果你的版本为 xxx-SNAPSHOT 版本，则需要加入该仓库。
+        maven { url "https://s01.oss.sonatype.org/content/repositories/snapshots/" }
+    }
+}
 ```
 在 module 级别的 `build.gradle` 文件中添加`com.growingio.android.autotracker`插件、`autotracker`依赖。
 ```groovy
