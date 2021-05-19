@@ -345,3 +345,24 @@ if (gradle.startParameter.taskNames.any {!it.contains("Debug")} ) {
     }
 }
 ```
+
+### 4.如果希望在传输过程中加密数据, 可以使用加密模块(默认由https保证通信安全)
+```groovy
+dependencies {
+    ...
+    // 在依赖无埋点的配置文件增加 加密模块依赖
+    implementation 'com.growingio.android:encoder:3.2.0-SNAPSHOT'
+}
+```
+初始化时启用加密模块
+```java
+//初始化无埋点SDK
+GrowingAutotracker.startWithConfiguration(this,
+        new CdpAutotrackConfiguration("exampleProjectId", "exampleUrlScheme")
+                .setDataCollectionServerHost("http://myhost.com/")
+                .setDataSourceId("exampleSourceId")
+                .setChannel("XXX应用商店")
+                .setDebugEnabled(BuildConfig.DEBUG)
+);
+new EncoderLibraryGioModule().registerComponents(TrackerContext.get(), TrackerContext.get().getRegistry());
+```
