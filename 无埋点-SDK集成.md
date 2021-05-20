@@ -364,5 +364,5 @@ GrowingAutotracker.startWithConfiguration(this,
                 .setChannel("XXX应用商店")
                 .setDebugEnabled(BuildConfig.DEBUG)
 );
-new EncoderLibraryGioModule().registerComponents(TrackerContext.get(), TrackerContext.get().getRegistry());
+GrowingAutotracker.get().registerComponent(new EncoderLibraryGioModule());
 ```
