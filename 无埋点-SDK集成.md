@@ -346,7 +346,7 @@ if (gradle.startParameter.taskNames.any {!it.contains("Debug")} ) {
 }
 ```
 
-### 4.如果希望在传输过程中加密数据, 可以使用加密模块(默认由https保证通信安全)
+### 4.如果希望在传输过程中加密数据, 可以使用加密模块(默认由https保证通信安全), cdp需要13.6.1版本才能支持该模块
 ```groovy
 dependencies {
     ...
