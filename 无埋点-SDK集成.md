@@ -243,11 +243,11 @@ GrowingTracker.get().getDeviceId();
 ```
 
 ### 9. 设置页面别名 `setPageAlias`
-给页面设置一个别名。
+给页面设置一个别名，建议设置为汉字、字母、数字和下划线的组合。为查看数据方便，请尽量对 iOS 和安卓的同功能页面取不同的名称。
 #### 参数说明
 | 参数     | 参数类型 | 说明 |
 | :-------  | :------   | :---|
-| `page` | `Activity / Fragment` | 需要设置别名的页面对象，建议在`onCreate`生命周期中调用 |
+| `page` | `Activity / Fragment` | 需要设置别名的页面对象，必须在`onCreate`生命周期中调用 |
 | `alias` | `String` | 页面别名 |
 #### 示例
 ```java
