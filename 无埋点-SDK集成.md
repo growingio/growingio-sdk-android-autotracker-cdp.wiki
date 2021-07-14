@@ -17,7 +17,7 @@ buildscript {
     dependencies {
         classpath 'com.android.tools.build:gradle:x.x.x'
         //GrowingIO 无埋点 SDK plugin
-        classpath 'com.growingio.android:autotracker-gradle-plugin:3.2.0-SNAPSHOT'
+        classpath 'com.growingio.android:autotracker-gradle-plugin:3.2.1-06292-SNAPSHOT'
     }
 }
 
@@ -42,7 +42,7 @@ dependencies {
     ...
 
     //GrowingIO 无埋点 SDK
-    implementation 'com.growingio.android:autotracker-cdp:3.2.0-SNAPSHOT'
+    implementation 'com.growingio.android:autotracker-cdp:3.2.1-06292-SNAPSHOT'
 
     //如果不是AndroidX项目，请添加下面依赖
     compileOnly 'androidx.appcompat:appcompat:1.2.0'
