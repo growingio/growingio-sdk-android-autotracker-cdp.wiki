@@ -333,7 +333,7 @@ GrowingAutotracker.get().setUniqueTag(button, "homeTabButton");
 GrowingAutotracker.startWithConfiguration(this,
     new CdpAutotrackConfiguration("exampleProjectId", "exampleUrlScheme")
         ...
-        .setFilterEvent(FilterEventParams.of(FilterEventParams.MASK_CLICK_CHANGE_SUBMIT))
+        .setFilterEvent(FilterEventParams.of(FilterEventParams.CLICK_CHANGE_SUBMIT))
 );
 
 // 设置事件类型时，需要统一通过 FilterEventParams.of() 方法进行设置，用于对掩码值进行计算
@@ -344,8 +344,8 @@ GrowingAutotracker.startWithConfiguration(this,
 setFilterEvent(FilterEventParams.of(FilterEventParams.VIEW_CLICK))
 //2、设置多个事件类型的组合进行过滤
 setFilterEvent(FilterEventParams.of(FilterEventParams.VIEW_CLICK, FilterEventParams.VIEW_CHANGE, FilterEventParams.FORM_SUBMIT))
-//3、此外，常量 MASK_CLICK_CHANGE_SUBMIT 专用于过滤 VIEW_CLICK,VIEW_CHANGE,FORM_SUBMIT 这三种事件，等效于设置这三种事件的组合进行过滤
-setFilterEvent(FilterEventParams.of(FilterEventParams.MASK_CLICK_CHANGE_SUBMIT))
+//3、此外，常量 CLICK_CHANGE_SUBMIT 专用于过滤 VIEW_CLICK,VIEW_CHANGE,FORM_SUBMIT 这三种事件，等效于设置这三种事件的组合进行过滤
+setFilterEvent(FilterEventParams.of(FilterEventParams.CLICK_CHANGE_SUBMIT))
 ```
 
 ### 16 设置事件中需要忽略的属性 `setIgnoreFields`
