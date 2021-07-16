@@ -348,6 +348,33 @@ setFilterEvent(FilterEventParams.of(FilterEventParams.VIEW_CLICK, FilterEventPar
 setFilterEvent(FilterEventParams.of(FilterEventParams.MASK_CLICK_CHANGE_SUBMIT))
 ```
 
+### 16 设置事件中需要忽略的属性 `setIgnoreFields`
+设置事件中需要忽略的属性，发送的事件中将不再包含这些属性
+#### 参数说明
+| 参数     | 参数类型 | 说明 |
+| :-------  | :------   | :---|
+| `filterEventFlag` | `int` | 需要过滤的事件类型计算的掩码值 |
+#### 示例
+```java
+//初始化无埋点SDK时，调用方法进行设置
+GrowingAutotracker.startWithConfiguration(this,
+    new CdpAutotrackConfiguration("exampleProjectId", "exampleUrlScheme")
+        ...
+        .setFilterEvent(FilterEventParams.of(FilterEventParams.MASK_CLICK_CHANGE_SUBMIT))
+);
+
+// 设置事件类型时，需要统一通过 FilterEventParams.of() 方法进行设置，用于对掩码值进行计算
+
+// 当前支持设置的事件类型定义在 FilterEventParams 类中，包括VISIT,CUSTOM,VISITOR_ATTRIBUTES,LOGIN_USER_ATTRIBUTES,CONVERSION_VARIABLES,APP_CLOSED,PAGE,PAGE_ATTRIBUTES,VIEW_CLICK,VIEW_CHANGE,FORM_SUBMIT,REENGAGE 
+
+//1、设置单个事件类型进行过滤
+setFilterEvent(FilterEventParams.of(FilterEventParams.VIEW_CLICK))
+//2、设置多个事件类型的组合进行过滤
+setFilterEvent(FilterEventParams.of(FilterEventParams.VIEW_CLICK, FilterEventParams.VIEW_CHANGE, FilterEventParams.FORM_SUBMIT))
+//3、此外，常量 MASK_CLICK_CHANGE_SUBMIT 专用于过滤 VIEW_CLICK,VIEW_CHANGE,FORM_SUBMIT 这三种事件，等效于设置这三种事件的组合进行过滤
+setFilterEvent(FilterEventParams.of(FilterEventParams.MASK_CLICK_CHANGE_SUBMIT))
+```
+
 ## 6.常见问题
 ### 1.`autotracker-gradle-plugin`默认依赖了`com.android.tools.build:gradle:3.3.0`, 如果不希望gradle版本升级可以使用如下代码依赖插件
 ```groovy
