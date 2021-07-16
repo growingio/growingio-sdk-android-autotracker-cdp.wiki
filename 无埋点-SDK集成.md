@@ -326,7 +326,7 @@ GrowingAutotracker.get().setUniqueTag(button, "homeTabButton");
 #### 参数说明
 | 参数     | 参数类型 | 说明 |
 | :-------  | :------   | :---|
-| `filterEventFlag` | `int` | 需要过滤的事件类型计算的掩码值 |
+| `filterEventFlag` | `int` | 需要过滤的事件类型计算得到的掩码值 |
 #### 示例
 ```java
 //初始化无埋点SDK时，调用方法进行设置
@@ -353,26 +353,26 @@ setFilterEvent(FilterEventParams.of(FilterEventParams.MASK_CLICK_CHANGE_SUBMIT))
 #### 参数说明
 | 参数     | 参数类型 | 说明 |
 | :-------  | :------   | :---|
-| `filterEventFlag` | `int` | 需要过滤的事件类型计算的掩码值 |
+| `setIgnoreFields` | `int` | 需要忽略的属性名称计算得到的掩码值 |
 #### 示例
 ```java
 //初始化无埋点SDK时，调用方法进行设置
 GrowingAutotracker.startWithConfiguration(this,
     new CdpAutotrackConfiguration("exampleProjectId", "exampleUrlScheme")
         ...
-        .setFilterEvent(FilterEventParams.of(FilterEventParams.MASK_CLICK_CHANGE_SUBMIT))
+        .setIgnoreFields(IgnoreFieldsParams.of(IgnoreFieldsParams.IGNORE_ALL_FIELDS))
 );
 
-// 设置事件类型时，需要统一通过 FilterEventParams.of() 方法进行设置，用于对掩码值进行计算
+// 设置属性名称时，需要统一通过 IgnoreFieldsParams.of() 方法进行设置，用于对掩码值进行计算
 
-// 当前支持设置的事件类型定义在 FilterEventParams 类中，包括VISIT,CUSTOM,VISITOR_ATTRIBUTES,LOGIN_USER_ATTRIBUTES,CONVERSION_VARIABLES,APP_CLOSED,PAGE,PAGE_ATTRIBUTES,VIEW_CLICK,VIEW_CHANGE,FORM_SUBMIT,REENGAGE 
+// 当前支持设置的属性定义在 IgnoreFieldsParams 类中，包括 NETWORK_STATE,SCREEN_HEIGHT,SCREEN_WIDTH,DEVICE_BRAND,DEVICE_MODEL,DEVICE_TYPE
 
-//1、设置单个事件类型进行过滤
-setFilterEvent(FilterEventParams.of(FilterEventParams.VIEW_CLICK))
-//2、设置多个事件类型的组合进行过滤
-setFilterEvent(FilterEventParams.of(FilterEventParams.VIEW_CLICK, FilterEventParams.VIEW_CHANGE, FilterEventParams.FORM_SUBMIT))
-//3、此外，常量 MASK_CLICK_CHANGE_SUBMIT 专用于过滤 VIEW_CLICK,VIEW_CHANGE,FORM_SUBMIT 这三种事件，等效于设置这三种事件的组合进行过滤
-setFilterEvent(FilterEventParams.of(FilterEventParams.MASK_CLICK_CHANGE_SUBMIT))
+//1、设置单个属性进行忽略
+setIgnoreFields(IgnoreFieldsParams.of(IgnoreFieldsParams.NETWORK_STATE))
+//2、设置属性的组合进行忽略
+setIgnoreFields(IgnoreFieldsParams.of(IgnoreFieldsParams.NETWORK_STATE, IgnoreFieldsParams.SCREEN_HEIGHT, IgnoreFieldsParams.SCREEN_WIDTH))
+//3、此外，常量 IGNORE_ALL_FIELDS 专用于过滤当前支持忽略的所有属性，等效于设置当前支持忽略的所有属性的组合
+setIgnoreFields(IgnoreFieldsParams.of(IgnoreFieldsParams.IGNORE_ALL_FIELDS))
 ```
 
 ## 6.常见问题
