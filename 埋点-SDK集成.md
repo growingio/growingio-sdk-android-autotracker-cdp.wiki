@@ -102,8 +102,6 @@ public class MyApplication extends Application {
 | `setDataCollectionEnabled`   | `boolean` | 否      | `true`   | 是否采集数据 |
 | `setOaidEnabled`             | `boolean` | 否      | `false`  | 是否采集Android OAID，如果设置为采集的话，受OAID获取时间的限制，事件采集可能会延迟 |
 | `setUploadExceptionEnabled`  | `boolean` | 否      | `true`   | 收集SDK内部异常上报服务端 |
-| `etFilterEvent`              | `int`     | 否      | `0`      | 需要过滤的事件类型计算的掩码值 |
-| `setIgnoreFields`            | `int`     | 否      | `0`      | 事件中需要过滤的属性计算的掩码值 |
 
 ## 5. 数据采集API
 
