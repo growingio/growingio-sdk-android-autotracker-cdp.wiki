@@ -150,6 +150,8 @@ public class MyApplication extends Application {
 | `setOaidEnabled`             | `boolean` | 否      | `false`  | 是否采集Android OAID，如果设置为采集的话，受OAID获取时间的限制，事件采集可能会延迟 |
 | `setUploadExceptionEnabled`  | `boolean` | 否      | `true`   | 收集SDK内部异常上报服务端 |
 | `setImpressionScale`         | `float`   | 否      | `0`      | 元素曝光事件中的比例因子,范围 [0-1] |
+| `setFilterEvent`             | `int`     | 否      | `0`      | 需要过滤的事件类型计算的掩码值 |
+| `setIgnoreFields`            | `int`     | 否      | `0`      | 事件中需要过滤的属性计算的掩码值 |
 
 ## 5. 数据采集API
 
