@@ -185,7 +185,7 @@ setExcludeEvent(EventExcludeFilter.of(EventExcludeFilter.EVENT_MASK_TRIGGER)
 #### 参数说明
 | 参数     | 参数类型 | 说明 |
 | :-------  | :------   | :---|
-| `setIgnoreField` | `int` | 需要忽略的属性名称计算得到的掩码值 |
+| `ignoreFieldFlag` | `int` | 需要忽略的属性名称计算得到的掩码值 |
 #### 示例
 ```java
 //初始化无埋点SDK时，调用方法进行设置
