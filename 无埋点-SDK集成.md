@@ -150,8 +150,8 @@ public class MyApplication extends Application {
 | `setOaidEnabled`             | `boolean` | 否      | `false`  | 是否采集Android OAID，如果设置为采集的话，受OAID获取时间的限制，事件采集可能会延迟 |
 | `setUploadExceptionEnabled`  | `boolean` | 否      | `true`   | 收集SDK内部异常上报服务端 |
 | `setImpressionScale`         | `float`   | 否      | `0`      | 元素曝光事件中的比例因子,范围 [0-1] |
-| `setFilterEvent`             | `int`     | 否      | `0`      | 需要过滤的事件类型计算的掩码值 |
-| `setIgnoreFields`            | `int`     | 否      | `0`      | 事件中需要过滤的属性计算的掩码值 |
+| `setExcludeEvent`            | `int`     | 否      | `0`      | 需要过滤的事件类型计算的掩码值 |
+| `setIgnoreField`             | `int`     | 否      | `0`      | 事件中需要过滤的属性计算的掩码值 |
 
 ### 1 设置需要过滤的事件类型 `setFilterEvent`
 设置需要过滤的事件类型，设置的事件类型将不会再发送
@@ -165,46 +165,46 @@ public class MyApplication extends Application {
 GrowingAutotracker.startWithConfiguration(this,
     new CdpAutotrackConfiguration("exampleProjectId", "exampleUrlScheme")
         ...
-        .setFilterEvent(FilterEventParams.of(FilterEventParams.CLICK_CHANGE_SUBMIT))
+        .setExcludeEvent(EventExcludeFilter.of(EventExcludeFilter.EVENT_MASK_TRIGGER)
 );
 
-// 设置事件类型时，需要统一通过 FilterEventParams.of() 方法进行设置，用于对掩码值进行计算
+// 设置事件类型时，需要统一通过 EventExcludeFilter.of() 方法进行设置，用于对掩码值进行计算
 
-// 当前支持设置的事件类型定义在 FilterEventParams 类中，包括VISIT,CUSTOM,VISITOR_ATTRIBUTES,LOGIN_USER_ATTRIBUTES,CONVERSION_VARIABLES,APP_CLOSED,PAGE,PAGE_ATTRIBUTES,VIEW_CLICK,VIEW_CHANGE,FORM_SUBMIT,REENGAGE 
+// 当前支持设置的事件类型定义在 EventExcludeFilter 类中，包括VISIT,CUSTOM,VISITOR_ATTRIBUTES,LOGIN_USER_ATTRIBUTES,CONVERSION_VARIABLES,APP_CLOSED,PAGE,PAGE_ATTRIBUTES,VIEW_CLICK,VIEW_CHANGE,FORM_SUBMIT,REENGAGE 
 
 //1、设置单个事件类型进行过滤
-setFilterEvent(FilterEventParams.of(FilterEventParams.VIEW_CLICK))
+setExcludeEvent(EventExcludeFilter.of(EventExcludeFilter.VIEW_CLICK))
 //2、设置多个事件类型的组合进行过滤
-setFilterEvent(FilterEventParams.of(FilterEventParams.VIEW_CLICK, FilterEventParams.VIEW_CHANGE, FilterEventParams.FORM_SUBMIT))
-//3、此外，常量 CLICK_CHANGE_SUBMIT 专用于过滤 VIEW_CLICK,VIEW_CHANGE,FORM_SUBMIT 这三种事件，等效于设置这三种事件的组合进行过滤
-setFilterEvent(FilterEventParams.of(FilterEventParams.CLICK_CHANGE_SUBMIT))
+setExcludeEvent(EventExcludeFilter.of(EventExcludeFilter.VIEW_CLICK, EventExcludeFilter.VIEW_CHANGE, EventExcludeFilter.FORM_SUBMIT))
+//3、此外，常量 EVENT_MASK_TRIGGER 专用于过滤 VIEW_CLICK,VIEW_CHANGE,FORM_SUBMIT 这三种事件，等效于设置这三种事件的组合进行过滤
+setExcludeEvent(EventExcludeFilter.of(EventExcludeFilter.EVENT_MASK_TRIGGER)
 ```
 
-### 2 设置事件中需要忽略的属性 `setIgnoreFields`
+### 2 设置事件中需要忽略的属性 `setIgnoreField`
 设置事件中需要忽略的属性，发送的事件中将不再包含这些属性
 #### 参数说明
 | 参数     | 参数类型 | 说明 |
 | :-------  | :------   | :---|
-| `setIgnoreFields` | `int` | 需要忽略的属性名称计算得到的掩码值 |
+| `setIgnoreField` | `int` | 需要忽略的属性名称计算得到的掩码值 |
 #### 示例
 ```java
 //初始化无埋点SDK时，调用方法进行设置
 GrowingAutotracker.startWithConfiguration(this,
     new CdpAutotrackConfiguration("exampleProjectId", "exampleUrlScheme")
         ...
-        .setIgnoreFields(IgnoreFieldsParams.of(IgnoreFieldsParams.IGNORE_ALL_FIELDS))
+        .setIgnoreField(FieldIgnoreFilter.of(FieldIgnoreFilter.FIELD_IGNORE_ALL))
 );
 
-// 设置属性名称时，需要统一通过 IgnoreFieldsParams.of() 方法进行设置，用于对掩码值进行计算
+// 设置属性名称时，需要统一通过 FieldIgnoreFilter.of 方法进行设置，用于对掩码值进行计算
 
-// 当前支持设置的属性定义在 IgnoreFieldsParams 类中，包括 NETWORK_STATE,SCREEN_HEIGHT,SCREEN_WIDTH,DEVICE_BRAND,DEVICE_MODEL,DEVICE_TYPE
+// 当前支持设置的属性定义在 FieldIgnoreFilter 类中，包括 NETWORK_STATE,SCREEN_HEIGHT,SCREEN_WIDTH,DEVICE_BRAND,DEVICE_MODEL,DEVICE_TYPE
 
 //1、设置单个属性进行忽略
-setIgnoreFields(IgnoreFieldsParams.of(IgnoreFieldsParams.NETWORK_STATE))
+setIgnoreField(FieldIgnoreFilter.of(FieldIgnoreFilter.NETWORK_STATE))
 //2、设置属性的组合进行忽略
-setIgnoreFields(IgnoreFieldsParams.of(IgnoreFieldsParams.NETWORK_STATE, IgnoreFieldsParams.SCREEN_HEIGHT, IgnoreFieldsParams.SCREEN_WIDTH))
+setIgnoreField(FieldIgnoreFilter.of(FieldIgnoreFilter.NETWORK_STATE, FieldIgnoreFilter.SCREEN_HEIGHT, FieldIgnoreFilter.SCREEN_WIDTH))
 //3、此外，常量 IGNORE_ALL_FIELDS 专用于过滤当前支持忽略的所有属性，等效于设置当前支持忽略的所有属性的组合
-setIgnoreFields(IgnoreFieldsParams.of(IgnoreFieldsParams.IGNORE_ALL_FIELDS))
+setIgnoreField(FieldIgnoreFilter.of(FieldIgnoreFilter.FIELD_IGNORE_ALL))
 ```
 
 ## 5. 数据采集API
