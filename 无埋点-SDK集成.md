@@ -407,7 +407,7 @@ if (gradle.startParameter.taskNames.any {!it.contains("Debug")} ) {
 dependencies {
     ...
     // 在依赖无埋点的配置文件增加 加密模块依赖
-    implementation 'com.growingio.android:encoder:3.2.0-SNAPSHOT'
+    implementation 'com.growingio.android:encoder:3.3.5'
 }
 ```
 初始化时启用加密模块
